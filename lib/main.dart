@@ -597,7 +597,8 @@ class DownloadManager extends ChangeNotifier {
   Future<String?> _resolveSongAudio(String query, String sourceUrl) async {
     final explode = yt.YoutubeExplode();
     try {
-      yt.VideoId? id = yt.VideoId.parseVideoId(sourceUrl);
+      final parsedId = yt.VideoId.parseVideoId(sourceUrl);
+      yt.VideoId? id = parsedId == null ? null : yt.VideoId(parsedId);
       if (id == null && query.isNotEmpty) {
         final results = await explode.search
             .search(query)
