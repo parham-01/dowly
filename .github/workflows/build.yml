@@ -75,7 +75,7 @@ jobs:
           p = pathlib.Path('android/app/build.gradle.kts')
           s = p.read_text()
           block = '    signingConfigs {\n        create("release") {\n            storeFile = file("signing.p12")\n            storePassword = "dowly-parham-01"\n            keyAlias = "dowly"\n            keyPassword = "dowly-parham-01"\n            storeType = "PKCS12"\n        }\n    }\n'
-          if 'signingConfigs' not in s:
+          if 'create("release")' not in s:
               s = s.replace('    buildTypes {', block + '    buildTypes {', 1)
           s = s.replace('signingConfig = signingConfigs.getByName("debug")', 'signingConfig = signingConfigs.getByName("release")')
           p.write_text(s)
