@@ -31,18 +31,8 @@
 - 📂 باز کردن فایل تمام‌شده با یه ضربه
 - 🌙 فارسی، راست‌چین، تم شیشه‌ای
 
-## 📥 کدوم رو دانلود کنم؟
+## 📱 کدوم نسخه برای گوشی توئه؟
 
-### ⭐ arm64-v8a — بیشتر گوشی‌های جدید، پیشنهاد ما
-
-### universal — همه گوشی‌ها
-
-</div>
-
----
-
-<div align="center">
-
-**DOWLY** — Paste any link. Download anything. 📥💙
+<div align="center"><a href="https://github.com/parham-01/dowly/releases/download/v1.0.0/DOWLY-Android-arm64-v8a.apk"><img src="https://img.shields.io/badge/%E2%AD%90%20RECOMMENDED-arm64--v8a-00C853?style=for-the-badge&logo=android&logoColor=white" alt="Android arm64-v8a" height="64"></a><a href="https://github.com/parham-01/dowly/releases/download/v1.0.0/DOWLY-Android-universal.apk"><img src="https://img.shields.io/badge/UNIVERSAL-2F8CFF?style=for-the-badge&logo=android&logoColor=white" alt="Android Universal" height="64"></a><a href="https://github.com/parham-01/dowly/releases"><img src="https://img.shields.io/badge/ALL%20RELEASES-111827?style=for-the-badge&logo=github&logoColor=white" alt="All releases" height="64"></a><a href="https://t.me/parham_ste01"><img src="https://img.shields.io/badge/JOIN%20OUR%20CHANNEL-Telegram-229ED9?style=for-the-badge&logo=telegram&logoColor=white" alt="Telegram channel" height="64"></a></div>
 
 </div>
