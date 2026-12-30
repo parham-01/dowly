@@ -81,9 +81,7 @@
 
 <div align="center">
 
-### DOWLY — Paste the link. Own the file.
-
-ساخته‌شده با 💙 توسط [parham-01](https://github.com/parham-01) &nbsp;•&nbsp; خواهرِ [NEXORA VPN](https://github.com/parham-01/nexora-vpn) 🛡️
+<a href="https://t.me/parham_ste01"><img src="https://img.shields.io/badge/JOIN%20OUR%20CHANNEL-Telegram-229ED9?style=for-the-badge&logo=telegram&logoColor=white" alt="Join our Telegram channel" height="56"></a>
 
 <a href="https://github.com/parham-01/dowly/stargazers"><img src="https://img.shields.io/badge/Star%20DOWLY-FFB400?style=for-the-badge&logo=github&logoColor=white" alt="Star DOWLY"></a>
 
