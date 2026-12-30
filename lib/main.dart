@@ -1843,8 +1843,22 @@ class DownloadManager extends ChangeNotifier {
     await _finish(t, part);
   }
 
-  String _safeName(String n) =>
-      n.replaceAll(RegExp(r'[\\/:*?"<>|]'), '_').trim();
+  String _safeName(String n) {
+    var name = Uri.decodeComponent(n)
+        .replaceAll(RegExp(r'[\\/:*?"<>|]'), '_')
+        .replaceAll(RegExp(r'\s+'), ' ')
+        .trim();
+    // پسوند واقعی فایل را نگه دار تا گالری/پخش‌کننده درست بازش کند
+    final dot = name.lastIndexOf('.');
+    var base = dot > 0 ? name.substring(0, dot) : name;
+    var ext = dot > 0 ? name.substring(dot + 1).toLowerCase() : '';
+    if (!RegExp(r'^[a-z0-9]{2,5}$').hasMatch(ext)) ext = '';
+    // اسم‌های خیلی بلند (هش/لینک) کوتاه شوند
+    base = base.replaceAll(RegExp(r'[_\-]{2,}'), '_').trim();
+    if (base.length > 40) base = base.substring(0, 40).trim();
+    if (base.isEmpty) base = 'dowly_file';
+    return ext.isEmpty ? base : '$base.$ext';
+  }
 
   Future<void> _downloadSingle(DTask t, File part) async {
     var existing = 0;
