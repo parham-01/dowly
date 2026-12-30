@@ -12,8 +12,8 @@
 
 <br>
 
-<a href="https://github.com/parham-01/dowly/releases/download/v1.0.0/DOWLY-Android-arm64-v8a.apk"><img src="https://img.shields.io/badge/%E2%AC%87%EF%B8%8F%20%D8%AF%D8%A7%D9%86%D9%84%D9%88%D8%AF%20DOWLY-arm64--v8a-00C853?style=for-the-badge&logo=android&logoColor=white" alt="Download arm64" height="56"></a>
-<a href="https://github.com/parham-01/dowly/releases/download/v1.0.0/DOWLY-Android-universal.apk"><img src="https://img.shields.io/badge/universal-%D9%87%D9%85%D9%87%20%DA%AF%D9%88%D8%B4%DB%8C%E2%80%8C%D9%87%D8%A7-2F8CFF?style=for-the-badge&logo=android&logoColor=white" alt="Download universal" height="56"></a>
+<a href="https://github.com/parham-01/dowly/releases/download/v1.0.0/DOWLY-Android-arm64-v8a.apk"><img src="https://img.shields.io/badge/DOWNLOAD%20DOWLY-arm64--v8a-00C853?style=for-the-badge&logo=android&logoColor=white" alt="Download arm64" height="56"></a>
+<a href="https://github.com/parham-01/dowly/releases/download/v1.0.0/DOWLY-Android-universal.apk"><img src="https://img.shields.io/badge/DOWNLOAD-Universal-2F8CFF?style=for-the-badge&logo=android&logoColor=white" alt="Download universal" height="56"></a>
 <a href="https://github.com/parham-01/dowly/releases/latest"><img src="https://img.shields.io/github/v/release/parham-01/dowly?style=for-the-badge&logo=github&logoColor=white&color=111827&label=Release" alt="Release" height="56"></a>
 
 <br><br>
@@ -71,7 +71,7 @@
 
 <div align="center">
 
-<a href="https://github.com/parham-01/dowly/releases/latest"><img src="https://img.shields.io/badge/%F0%9F%93%A6%20%D9%87%D9%85%D9%87%20%D9%86%D8%B3%D8%AE%D9%87%E2%80%8C%D9%87%D8%A7-Releases-111827?style=for-the-badge&logo=github&logoColor=white" alt="All releases" height="48"></a>
+<a href="https://github.com/parham-01/dowly/releases/latest"><img src="https://img.shields.io/badge/ALL%20VERSIONS-Releases-111827?style=for-the-badge&logo=github&logoColor=white" alt="All releases" height="48"></a>
 
 </div>
 
@@ -85,7 +85,7 @@
 
 ساخته‌شده با 💙 توسط [parham-01](https://github.com/parham-01) &nbsp;•&nbsp; خواهرِ [NEXORA VPN](https://github.com/parham-01/nexora-vpn) 🛡️
 
-<a href="https://github.com/parham-01/dowly/stargazers"><img src="https://img.shields.io/badge/%E2%AD%90%20Star%20DOWLY-FFB400?style=for-the-badge&logo=github&logoColor=white" alt="Star DOWLY"></a>
+<a href="https://github.com/parham-01/dowly/stargazers"><img src="https://img.shields.io/badge/Star%20DOWLY-FFB400?style=for-the-badge&logo=github&logoColor=white" alt="Star DOWLY"></a>
 
 <img src="https://capsule-render.vercel.app/api?type=venom&color=0:00E5FF,55:2F8CFF,100:02040A&height=150&section=footer" width="100%" alt="footer">
 
