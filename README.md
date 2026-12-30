@@ -61,15 +61,39 @@
 
 ## 📱 کدوم نسخه برای گوشی توئه؟
 
-### ⭐ arm64-v8a
-
-بیشتر گوشی‌های جدید — **همین رو بگیر**
-
-### universal
-
-اگه مطمئن نیستی، این رو بگیر
-
 <div align="center">
+
+<img src="https://img.shields.io/badge/CHOOSE%20YOUR%20WEAPON-Android-3DDC84?style=for-the-badge&logo=android&logoColor=white" alt="Choose your Android version" height="42">
+
+<br><br>
+
+<a href="https://github.com/parham-01/dowly/releases/download/v1.0.0/DOWLY-Android-arm64-v8a.apk"><img src="https://img.shields.io/badge/%E2%AD%90%20RECOMMENDED-arm64--v8a-00C853?style=for-the-badge&logo=android&logoColor=white" alt="Recommended arm64-v8a" height="64"></a>
+
+<br>
+
+<img src="https://img.shields.io/badge/FASTEST-00E5FF?style=flat-square&logo=rocket&logoColor=white" alt="Fastest">
+<img src="https://img.shields.io/badge/LIGHTWEIGHT-2F8CFF?style=flat-square&logo=feather&logoColor=white" alt="Lightweight">
+<img src="https://img.shields.io/badge/MODERN%20PHONES-111827?style=flat-square&logo=smartphone&logoColor=white" alt="Modern phones">
+
+<br><br>
+
+⚡ **بیشتر گوشی‌های جدید همینن** — سریع‌تر، سبک‌تر، **همین رو بگیر** ⭐
+
+<br><br>
+
+<a href="https://github.com/parham-01/dowly/releases/download/v1.0.0/DOWLY-Android-universal.apk"><img src="https://img.shields.io/badge/UNIVERSAL-All%20Phones-2F8CFF?style=for-the-badge&logo=android&logoColor=white" alt="Universal for all phones" height="64"></a>
+
+<br>
+
+<img src="https://img.shields.io/badge/ALL%20PHONES-229ED9?style=flat-square&logo=android&logoColor=white" alt="All phones">
+<img src="https://img.shields.io/badge/SAFE%20CHOICE-7C3AED?style=flat-square&logo=shield&logoColor=white" alt="Safe choice">
+<img src="https://img.shields.io/badge/ONE%20APK-111827?style=flat-square&logo=package&logoColor=white" alt="One APK">
+
+<br><br>
+
+🛡️ **اگه مطمئن نیستی گوشی‌ت چیه** — این نسخه رو همه گوشی‌ها کار می‌کنه 📦
+
+<br><br>
 
 <a href="https://github.com/parham-01/dowly/releases/latest"><img src="https://img.shields.io/badge/ALL%20VERSIONS-Releases-111827?style=for-the-badge&logo=github&logoColor=white" alt="All releases" height="48"></a>
 
