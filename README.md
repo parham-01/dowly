@@ -27,6 +27,11 @@
 
 <br><br>
 
+<img src="https://komarev.com/ghpvc/?username=parham-01&repo=dowly&style=for-the-badge&color=2F8CFF&label=Views" alt="views">
+<img src="https://img.shields.io/github/last-commit/parham-01/dowly?style=for-the-badge&logo=github&logoColor=white&color=00E5FF" alt="last commit">
+
+<br><br>
+
 <img src="https://github-readme-stats.vercel.app/api/pin/?username=parham-01&repo=dowly&theme=tokyonight&hide_border=true&bg_color=05070D" alt="DOWLY Stats">
 
 </div>
