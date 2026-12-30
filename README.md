@@ -1,14 +1,10 @@
 <div align="center">
 
-<img src="https://capsule-render.vercel.app/api?type=venom&color=0:02040A,45:0B3D91,80:2F8CFF,100:00E5FF&height=320&section=header&text=DOWLY&fontSize=110&fontColor=ffffff&fontAlignY=38&desc=PASTE%20THE%20LINK%20%E2%80%A2%20OWN%20THE%20FILE&descSize=26&descAlignY=62&animation=fadeIn" width="100%" alt="DOWLY">
+<img src="assets/animated-blob.svg" width="100%" alt="DOWLY animated">
 
 <img src="https://readme-typing-svg.demolab.com?font=JetBrains+Mono&weight=800&size=30&duration=2400&pause=600&color=00E5FF&center=true&vCenter=true&width=900&lines=%24+dowly+--link+%22anything%22;Downloading...+%E2%96%88%E2%96%88%E2%96%88%E2%96%88%E2%96%88%E2%96%88%E2%96%88%E2%96%88+100%25+%E2%9C%94;Pause.+Resume.+Done." alt="DOWLY terminal">
 
 <br>
-
-<img src="https://github.com/parham-01/dowly/releases/download/v1.0.0/icon.png" alt="DOWLY" width="210">
-
-# ⬇️ D O W L Y
 
 **دانلودرِ یک‌صفحه‌ای، سریع و چشم‌نواز برای اندروید**
 
@@ -34,19 +30,9 @@
 
 <div dir="rtl">
 
-## 🎬 سه حرکت تا فایلت
+## ✨ DOWLY چه کارهایی می‌تونه بکنه؟
 
-### ۱) لینک رو کپی کن 📋
-
-### ۲) DOWLY رو باز کن ⬇️
-
-لینک خودش چسبونده می‌شه.
-
-### ۳) بزن «دانلود کن» ⚡
-
-تمام!
-
-لینک گیت‌هاب، فایل مستقیم، APK، ویدیو، موزیک، زیپ، عکس، PDF… **هر لینکی بدی، دانلودش می‌کنه.**
+هر لینکی بهش بدی دانلودش می‌کنه: لینک گیت‌هاب، فایل مستقیم، APK، ویدیو، موزیک، زیپ، عکس و PDF. لینک خودش از حافظه چسبونده می‌شه، چند دانلود هم‌زمان انجام می‌ده، مکث و ادامه واقعی داره حتی بعد بستن اپ، و درصد، حجم، سرعت لحظه‌ای و زمان باقی‌مانده رو زنده نشون می‌ده.
 
 ## 💎 چرا DOWLY با بقیه فرق داره؟
 
@@ -95,7 +81,7 @@
 
 <div align="center">
 
-### ⬇️ DOWLY — Paste the link. Own the file.
+### DOWLY — Paste the link. Own the file.
 
 ساخته‌شده با 💙 توسط [parham-01](https://github.com/parham-01) &nbsp;•&nbsp; خواهرِ [NEXORA VPN](https://github.com/parham-01/nexora-vpn) 🛡️
 
