@@ -1,7 +1,7 @@
 name: dowly
 description: DOWLY — هر لینکی بده، دانلود کن
 publish_to: none
-version: 1.0.0+3
+version: 1.0.0+4
 
 environment:
   sdk: '>=3.3.0 <4.0.0'
@@ -16,6 +16,8 @@ dependencies:
   gal: ^2.3.0
   awesome_notifications: ^0.10.1
   youtube_explode_dart: ^3.1.0
+  video_player: ^2.9.2
+  url_launcher: ^6.3.1
 
 flutter:
   uses-material-design: true
