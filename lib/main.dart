@@ -21,7 +21,7 @@ void main() {
     const SystemUiOverlayStyle(
       statusBarColor: Colors.transparent,
       statusBarIconBrightness: Brightness.light,
-      systemNavigationBarColor: Color(0xFF020610),
+      systemNavigationBarColor: Color(0xFF0D1117),
       systemNavigationBarIconBrightness: Brightness.light,
     ),
   );
@@ -30,8 +30,8 @@ void main() {
       channelKey: 'dowly_downloads',
       channelName: 'DOWLY Downloads',
       channelDescription: 'Download progress and completion',
-      defaultColor: const Color(0xFF0084FF),
-      ledColor: const Color(0xFF00C2FF),
+      defaultColor: const Color(0xFF238636),
+      ledColor: const Color(0xFF2F81F7),
       importance: NotificationImportance.High,
       channelShowBadge: true,
       playSound: true,
@@ -67,20 +67,20 @@ class Settings extends ChangeNotifier {
   String t(String fa, String en) => isFa ? fa : en;
 
   Color get accent => switch (theme) {
-    'purple' => const Color(0xFF9D4DFF),
-    'emerald' => const Color(0xFF00C853),
-    'red' => const Color(0xFFFF2D55),
-    'gold' => const Color(0xFFFFB300),
-    'pink' => const Color(0xFFFF4DA6),
-    _ => const Color(0xFF0084FF),
+    'purple' => const Color(0xFF8957E5),
+    'emerald' => const Color(0xFF238636),
+    'red' => const Color(0xFFF85149),
+    'gold' => const Color(0xFFD29922),
+    'pink' => const Color(0xFFDB61A2),
+    _ => const Color(0xFF238636),
   };
   Color get accent2 => switch (theme) {
-    'purple' => const Color(0xFFFF4DD8),
-    'emerald' => const Color(0xFF00E5A0),
-    'red' => const Color(0xFFFF7A00),
-    'gold' => const Color(0xFFFFE082),
-    'pink' => const Color(0xFFB388FF),
-    _ => const Color(0xFF00C2FF),
+    'purple' => const Color(0xFFBC8CFF),
+    'emerald' => const Color(0xFF3FB950),
+    'red' => const Color(0xFFDB6D28),
+    'gold' => const Color(0xFFE3B341),
+    'pink' => const Color(0xFFBC8CFF),
+    _ => const Color(0xFF2F81F7),
   };
 
   Future<void> load() async {
@@ -288,7 +288,7 @@ PlatformInfo detectPlatform(String raw) {
       'direct',
       'لینک مستقیم',
       Icons.link_rounded,
-      Color(0xFF00C2FF),
+      Color(0xFF2F81F7),
       false,
     );
   }
@@ -2279,9 +2279,9 @@ String fmtEta(DTask t, Settings s) {
 }
 
 // ================= رابط کاربری =================
-const _bg = Color(0xFF020610);
-const _navy = Color(0xFF0A1428);
-const _glass = Color(0xFF0D1B36);
+const _bg = Color(0xFF0D1117);
+const _navy = Color(0xFF161B22);
+const _glass = Color(0xFF161B22);
 
 class DowlyApp extends StatefulWidget {
   const DowlyApp({super.key});
@@ -2309,10 +2309,19 @@ class _DowlyAppState extends State<DowlyApp> {
         theme: ThemeData(
           brightness: Brightness.dark,
           scaffoldBackgroundColor: _bg,
+          dividerColor: const Color(0xFF30363D),
+          cardColor: const Color(0xFF161B22),
           colorScheme: ColorScheme.dark(
             primary: settings.accent,
             secondary: settings.accent2,
             surface: _navy,
+            onSurface: const Color(0xFFF0F6FC),
+            outline: const Color(0xFF30363D),
+          ),
+          appBarTheme: const AppBarTheme(
+            backgroundColor: Color(0xFF0D1117),
+            foregroundColor: Color(0xFFF0F6FC),
+            elevation: 0,
           ),
           useMaterial3: true,
         ),
@@ -2325,7 +2334,7 @@ class _DowlyAppState extends State<DowlyApp> {
   }
 }
 
-/// موج‌های آبی درخشان مثل عکس
+/// پس‌زمینه گیت‌هابی: شبکه نقطه‌های سبز مثل گراف مشارکت گیت‌هاب
 class WavesPainter extends CustomPainter {
   WavesPainter(this.accent, this.accent2, [this.phase = 0]);
   final Color accent;
@@ -2334,78 +2343,52 @@ class WavesPainter extends CustomPainter {
 
   @override
   void paint(Canvas canvas, Size size) {
-    void wave(double yBase, double amp, Color color, double alpha, bool top) {
-      final path = Path();
-      if (top) {
-        path.moveTo(0, 0);
-        path.lineTo(size.width, 0);
-        path.lineTo(size.width, yBase);
-      } else {
-        path.moveTo(0, size.height);
-        path.lineTo(size.width, size.height);
-        path.lineTo(size.width, size.height - yBase);
+    // هاله ملایم بالای صفحه (سبز گیت‌هاب)
+    final glow = Paint()
+      ..shader = RadialGradient(
+        center: const Alignment(0, -1.1),
+        radius: 1.1,
+        colors: [
+          accent.withValues(alpha: 0.16),
+          accent.withValues(alpha: 0),
+        ],
+      ).createShader(Rect.fromLTWH(0, 0, size.width, size.height));
+    canvas.drawRect(Rect.fromLTWH(0, 0, size.width, size.height), glow);
+    // نقطه‌های مشارکت: شبکه‌ای از مربع‌های گرد با شدت‌های سبز متفاوت
+    const cell = 18.0;
+    const gap = 5.0;
+    final cols = (size.width / (cell + gap)).ceil();
+    final rows = (size.height / (cell + gap)).ceil();
+    final greens = <Color>[
+      const Color(0xFF161B22),
+      const Color(0xFF0E4429),
+      const Color(0xFF006D32),
+      const Color(0xFF26A641),
+      const Color(0xFF39D353),
+    ];
+    for (var y = 0; y < rows; y++) {
+      for (var x = 0; x < cols; x++) {
+        final v = ((x * 37 + y * 91 + ((x ^ y) * 13)) % 17);
+        // فقط لبه‌های بالا و پایین پررنگ‌ترن تا وسط صفحه خلوت بمونه
+        final edge = y < 4 || y > rows - 5;
+        final level = edge ? (v % 5) : (v % 7 == 0 ? 1 : 0);
+        if (level == 0) continue;
+        final pulse = 0.75 + 0.25 * math.sin(phase + (x + y) * 0.35);
+        final rect = RRect.fromRectAndRadius(
+          Rect.fromLTWH(
+            x * (cell + gap) + gap / 2,
+            y * (cell + gap) + gap / 2,
+            cell,
+            cell,
+          ),
+          const Radius.circular(4),
+        );
+        canvas.drawRRect(
+          rect,
+          Paint()..color = greens[level].withValues(alpha: 0.20 * pulse),
+        );
       }
-      for (var x = size.width; x >= 0; x -= 8) {
-        final t = x / size.width;
-        final y =
-            math.sin(t * math.pi * 1.6 + 0.6 + phase) * amp +
-            math.sin(t * math.pi * 3.1 - phase * 1.4) * amp * 0.35;
-        path.lineTo(x, top ? yBase + y : size.height - yBase - y);
-      }
-      path.close();
-      final paint = Paint()
-        ..shader = LinearGradient(
-          begin: Alignment.topCenter,
-          end: Alignment.bottomCenter,
-          colors: [
-            color.withValues(alpha: alpha),
-            color.withValues(alpha: alpha * 0.15),
-          ],
-        ).createShader(Rect.fromLTWH(0, 0, size.width, size.height));
-      canvas.drawPath(path, paint);
-      // لبه درخشان موج
-      final edge = Path();
-      for (var x = 0.0; x <= size.width; x += 8) {
-        final t = x / size.width;
-        final y =
-            math.sin(t * math.pi * 1.6 + 0.6 + phase) * amp +
-            math.sin(t * math.pi * 3.1 - phase * 1.4) * amp * 0.35;
-        final yy = top ? yBase + y : size.height - yBase - y;
-        if (x == 0) {
-          edge.moveTo(x, yy);
-        } else {
-          edge.lineTo(x, yy);
-        }
-      }
-      canvas.drawPath(
-        edge,
-        Paint()
-          ..style = PaintingStyle.stroke
-          ..strokeWidth = 2
-          ..color = accent2.withValues(alpha: 0.55)
-          ..maskFilter = const MaskFilter.blur(BlurStyle.normal, 4),
-      );
     }
-
-    // ذرات نورانی شناور (افکت سینمایی)
-    for (var i = 0; i < 26; i++) {
-      final fx = ((i * 137.5) % 100) / 100;
-      final fy = ((i * 89.3 + phase * 18) % 100) / 100;
-      final r = 1.2 + (i % 4) * 0.8;
-      canvas.drawCircle(
-        Offset(size.width * fx + math.sin(phase + i) * 8, size.height * fy),
-        r,
-        Paint()
-          ..color = accent2.withValues(
-            alpha: 0.25 + 0.2 * math.sin(phase * 2 + i).abs(),
-          )
-          ..maskFilter = const MaskFilter.blur(BlurStyle.normal, 3),
-      );
-    }
-    wave(size.height * 0.10, 34, accent, 0.55, true);
-    wave(size.height * 0.055, 26, accent2, 0.35, true);
-    wave(size.height * 0.13, 40, accent, 0.45, false);
-    wave(size.height * 0.07, 28, accent2, 0.30, false);
   }
 
   @override
@@ -2448,7 +2431,7 @@ class _WaveBackgroundState extends State<WaveBackground>
               gradient: RadialGradient(
                 center: Alignment(0, -0.4),
                 radius: 1.4,
-                colors: [Color(0xFF06122B), _bg],
+                colors: [Color(0xFF161B22), _bg],
               ),
             ),
           ),
@@ -2471,31 +2454,28 @@ class _WaveBackgroundState extends State<WaveBackground>
   }
 }
 
-BoxDecoration glassDeco(Settings s, {double radius = 22, bool glow = false}) {
+BoxDecoration glassDeco(Settings s, {double radius = 12, bool glow = false}) {
+  // GitHub-style card: flat #161b22 surface, 1px #30363d border, soft shadow.
   return BoxDecoration(
-    gradient: LinearGradient(
-      begin: Alignment.topLeft,
-      end: Alignment.bottomRight,
-      colors: [
-        Colors.white.withValues(alpha: 0.10),
-        _glass.withValues(alpha: 0.78),
-        s.accent.withValues(alpha: 0.10),
-      ],
-      stops: const [0, 0.55, 1],
+    color: const Color(0xFF161B22),
+    borderRadius: BorderRadius.circular(radius > 24 ? 16 : radius),
+    border: Border.all(
+      color: glow
+          ? s.accent.withValues(alpha: 0.65)
+          : const Color(0xFF30363D),
+      width: 1,
     ),
-    borderRadius: BorderRadius.circular(radius),
-    border: Border.all(color: s.accent2.withValues(alpha: 0.55), width: 1.3),
     boxShadow: [
       BoxShadow(
-        color: Colors.black.withValues(alpha: 0.35),
-        blurRadius: 18,
-        offset: const Offset(0, 8),
+        color: Colors.black.withValues(alpha: 0.40),
+        blurRadius: 12,
+        offset: const Offset(0, 4),
       ),
       if (glow)
         BoxShadow(
-          color: s.accent.withValues(alpha: 0.45),
-          blurRadius: 26,
-          spreadRadius: 1,
+          color: s.accent.withValues(alpha: 0.22),
+          blurRadius: 20,
+          spreadRadius: 0,
         ),
     ],
   );
@@ -2819,7 +2799,7 @@ class _HomePageState extends State<HomePage> {
                   'لینک دانلود را وارد کنید...',
                   'Enter download link...',
                 ),
-                hintStyle: const TextStyle(color: Color(0xFF7E93C4)),
+                hintStyle: const TextStyle(color: Color(0xFF8B949E)),
                 prefixIcon: Icon(
                   Icons.link_rounded,
                   color: s.accent2,
@@ -2841,7 +2821,7 @@ class _HomePageState extends State<HomePage> {
                           child: Container(
                             padding: const EdgeInsets.all(7),
                             decoration: const BoxDecoration(
-                              color: Color(0xFF16264A),
+                              color: Color(0xFF21262D),
                               shape: BoxShape.circle,
                             ),
                             child: const Icon(
@@ -2894,7 +2874,7 @@ class _HomePageState extends State<HomePage> {
             height: 68,
             decoration: BoxDecoration(
               gradient: LinearGradient(
-                colors: [s.accent2, s.accent, const Color(0xFF0047FF)],
+                colors: [s.accent2, s.accent, const Color(0xFF1F6FEB)],
               ),
               borderRadius: BorderRadius.circular(999),
               boxShadow: [
@@ -2940,7 +2920,7 @@ class _HomePageState extends State<HomePage> {
               s.t('هنوز فایلی دانلود نکرده‌اید', 'No files downloaded yet'),
               textAlign: TextAlign.center,
               style: const TextStyle(
-                color: Color(0xFFC7D6FF),
+                color: Color(0xFFC9D1D9),
                 fontSize: 21,
                 fontWeight: FontWeight.w700,
               ),
@@ -2952,7 +2932,7 @@ class _HomePageState extends State<HomePage> {
                 'Enter your link to start downloading',
               ),
               textAlign: TextAlign.center,
-              style: const TextStyle(color: Color(0xFF7E93C4), fontSize: 15),
+              style: const TextStyle(color: Color(0xFF8B949E), fontSize: 15),
             ),
           ] else ...[
             Row(
@@ -3030,7 +3010,7 @@ class _HomePageState extends State<HomePage> {
                             'No files downloaded yet',
                           ),
                           style: const TextStyle(
-                            color: Color(0xFFC7D6FF),
+                            color: Color(0xFFC9D1D9),
                             fontSize: 19,
                           ),
                         ),
@@ -3123,7 +3103,7 @@ class _HomePageState extends State<HomePage> {
           Text(
             s.t('هر لینکی بده، دانلود کن', 'Paste the link. Own the file.'),
             textAlign: TextAlign.center,
-            style: const TextStyle(color: Color(0xFF7E93C4)),
+            style: const TextStyle(color: Color(0xFF8B949E)),
           ),
           const SizedBox(height: 28),
           Row(
@@ -3379,7 +3359,7 @@ class _HomePageState extends State<HomePage> {
                       Icon(
                         items[i].$1,
                         size: 27,
-                        color: _tab == i ? s.accent2 : const Color(0xFF9DB4E4),
+                        color: _tab == i ? s.accent2 : const Color(0xFF8B949E),
                       ),
                       const SizedBox(height: 4),
                       Text(
@@ -3387,7 +3367,7 @@ class _HomePageState extends State<HomePage> {
                         style: TextStyle(
                           color: _tab == i
                               ? Colors.white
-                              : const Color(0xFF9DB4E4),
+                              : const Color(0xFF8B949E),
                           fontWeight: _tab == i
                               ? FontWeight.w800
                               : FontWeight.w500,
@@ -3591,7 +3571,7 @@ class TaskCard extends StatelessWidget {
                           t.status == DStatus.error
                               ? Colors.redAccent
                               : t.status == DStatus.done
-                              ? const Color(0xFF00E676)
+                              ? const Color(0xFF3FB950)
                               : s.accent2,
                         ),
                       ),
@@ -3616,7 +3596,7 @@ class TaskCard extends StatelessWidget {
                                   : '${(pct * 100).toStringAsFixed(0)}٪',
                               style: TextStyle(
                                 color: t.status == DStatus.done
-                                    ? const Color(0xFF00E676)
+                                    ? const Color(0xFF3FB950)
                                     : Colors.white,
                                 fontWeight: FontWeight.w900,
                                 fontSize: 14,
@@ -3676,7 +3656,7 @@ class TaskCard extends StatelessWidget {
                     height: 12,
                     decoration: BoxDecoration(
                       gradient: LinearGradient(
-                        colors: [s.accent2, s.accent, const Color(0xFF0047FF)],
+                        colors: [s.accent2, s.accent, const Color(0xFF1F6FEB)],
                       ),
                       borderRadius: BorderRadius.circular(999),
                       boxShadow: [
@@ -3698,7 +3678,7 @@ class TaskCard extends StatelessWidget {
                 child: Text(
                   _subtitle(s, t),
                   style: const TextStyle(
-                    color: Color(0xFF9DB4E4),
+                    color: Color(0xFF8B949E),
                     fontSize: 12.5,
                   ),
                 ),
@@ -3867,7 +3847,7 @@ class TaskCard extends StatelessWidget {
   Color _statusColor(DTask t) => switch (t.status) {
     DStatus.downloading || DStatus.resolving => settings.accent2,
     DStatus.paused => Colors.amber,
-    DStatus.done => const Color(0xFF00E676),
+    DStatus.done => const Color(0xFF3FB950),
     DStatus.error => Colors.redAccent,
     _ => Colors.white54,
   };
@@ -3908,7 +3888,7 @@ class TaskCard extends StatelessWidget {
           child: _bigBtn(
             icon: Icons.pause_rounded,
             label: s.t('توقف', 'Pause'),
-            colors: const [Color(0xFFFFB300), Color(0xFFFF7A00)],
+            colors: const [Color(0xFFD29922), Color(0xFFDB6D28)],
             onTap: () => manager.pause(t),
           ),
         ),
@@ -3949,7 +3929,7 @@ class TaskCard extends StatelessWidget {
             label: t.kind == 'app'
                 ? s.t('نصب برنامه', 'Install app')
                 : s.t('باز کردن فایل', 'Open file'),
-            colors: const [Color(0xFF00E676), Color(0xFF00B248)],
+            colors: const [Color(0xFF3FB950), Color(0xFF238636)],
             onTap: () async {
               Future<void> tryOpen() async {
                 var path = t.path;
@@ -4505,12 +4485,12 @@ class SettingsPage extends StatelessWidget {
                               spacing: 12,
                               children: [
                                 for (final (key, color) in [
-                                  ('blue', const Color(0xFF0084FF)),
-                                  ('purple', const Color(0xFF9D4DFF)),
-                                  ('emerald', const Color(0xFF00C853)),
-                                  ('red', const Color(0xFFFF2D55)),
-                                  ('gold', const Color(0xFFFFB300)),
-                                  ('pink', const Color(0xFFFF4DA6)),
+                                  ('blue', const Color(0xFF238636)),
+                                  ('purple', const Color(0xFF8957E5)),
+                                  ('emerald', const Color(0xFF238636)),
+                                  ('red', const Color(0xFFF85149)),
+                                  ('gold', const Color(0xFFD29922)),
+                                  ('pink', const Color(0xFFDB61A2)),
                                 ])
                                   InkWell(
                                     onTap: () {
@@ -4939,12 +4919,12 @@ const avatarIcons = <IconData>[
   Icons.local_fire_department_rounded,
 ];
 const avatarColors = <List<Color>>[
-  [Color(0xFF00C2FF), Color(0xFF0047FF)],
-  [Color(0xFFFFE082), Color(0xFFFF7A00)],
-  [Color(0xFFFF4DD8), Color(0xFF9D4DFF)],
-  [Color(0xFF00E5A0), Color(0xFF00B248)],
-  [Color(0xFFFF7A9E), Color(0xFFFF2D55)],
-  [Color(0xFFB388FF), Color(0xFF651FFF)],
+  [Color(0xFF2F81F7), Color(0xFF1F6FEB)],
+  [Color(0xFFE3B341), Color(0xFFDB6D28)],
+  [Color(0xFFBC8CFF), Color(0xFF8957E5)],
+  [Color(0xFF3FB950), Color(0xFF238636)],
+  [Color(0xFFFF7A9E), Color(0xFFF85149)],
+  [Color(0xFFBC8CFF), Color(0xFF651FFF)],
   [Color(0xFF82B1FF), Color(0xFF2962FF)],
   [Color(0xFFFFAB40), Color(0xFFFF3D00)],
 ];
@@ -4983,20 +4963,20 @@ class _DoneCheckState extends State<_DoneCheck>
               shape: BoxShape.circle,
               gradient: const SweepGradient(
                 colors: [
-                  Color(0xFF69F0AE),
-                  Color(0xFF00E5FF),
-                  Color(0xFF00C853),
-                  Color(0xFF69F0AE),
+                  Color(0xFF56D364),
+                  Color(0xFF79C0FF),
+                  Color(0xFF238636),
+                  Color(0xFF56D364),
                 ],
               ),
               boxShadow: [
                 BoxShadow(
-                  color: const Color(0xFF00E676).withValues(alpha: 0.85),
+                  color: const Color(0xFF3FB950).withValues(alpha: 0.85),
                   blurRadius: 20,
                   spreadRadius: 2,
                 ),
                 BoxShadow(
-                  color: const Color(0xFF00E5FF).withValues(alpha: 0.35),
+                  color: const Color(0xFF79C0FF).withValues(alpha: 0.35),
                   blurRadius: 28,
                   spreadRadius: 4,
                 ),
@@ -5009,7 +4989,7 @@ class _DoneCheckState extends State<_DoneCheck>
                 gradient: RadialGradient(
                   center: Alignment(-0.4, -0.5),
                   radius: 1.1,
-                  colors: [Color(0xFFB9FFD9), Color(0xFF00E676), Color(0xFF00A152)],
+                  colors: [Color(0xFFB9FFD9), Color(0xFF3FB950), Color(0xFF00A152)],
                   stops: [0, 0.55, 1],
                 ),
               ),
@@ -5223,7 +5203,7 @@ class HelpPage extends StatelessWidget {
                         ),
                         textAlign: TextAlign.center,
                         style: const TextStyle(
-                          color: Color(0xFF9DB4E4),
+                          color: Color(0xFF8B949E),
                           height: 1.7,
                         ),
                       ),
@@ -5265,7 +5245,7 @@ class HelpPage extends StatelessWidget {
                               Text(
                                 it.$3,
                                 style: const TextStyle(
-                                  color: Color(0xFF9DB4E4),
+                                  color: Color(0xFF8B949E),
                                   height: 1.7,
                                   fontSize: 13.5,
                                 ),
@@ -5603,7 +5583,7 @@ Future<void> showSongSheet(
                       'No title in the file name. Scan the audio with Shazam, or download the song from the post link.',
                     )
                   : '${s.t('آهنگ احتمالی این پست', 'Likely song')}: $guess',
-              style: const TextStyle(color: Color(0xFF9DB4E4), height: 1.7),
+              style: const TextStyle(color: Color(0xFF8B949E), height: 1.7),
             ),
             const SizedBox(height: 18),
             _sheetBtn(
