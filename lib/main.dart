@@ -549,7 +549,18 @@ class DownloadManager extends ChangeNotifier {
     return d;
   }
 
-  Future<void> add(String rawUrl) async {
+  static bool isGitHubUrl(String rawUrl) {
+    final url = normalizeUrl(rawUrl);
+    final host = Uri.tryParse(url)?.host.toLowerCase() ?? '';
+    return host == 'github.com' ||
+        host == 'www.github.com' ||
+        host.endsWith('.githubusercontent.com') ||
+        host == 'api.github.com' ||
+        host == 'codeload.github.com';
+  }
+
+  Future<bool> add(String rawUrl) async {
+    if (!isGitHubUrl(rawUrl)) return false;
     final url = normalizeUrl(rawUrl);
     final info = detectPlatform(url);
     final t = DTask(
@@ -564,6 +575,7 @@ class DownloadManager extends ChangeNotifier {
     notifyListeners();
     await _save();
     _pump();
+    return true;
   }
 
   Future<void> clearHistory() async {
@@ -579,6 +591,8 @@ class DownloadManager extends ChangeNotifier {
 
   /// دانلود آهنگ: صدای ویدیو (یوتیوب) یا جست‌وجوی آهنگ از روی اسم فایل/پست
   Future<void> addSong(DTask from) async {
+    return; // GitHub-only: song download disabled
+    // ignore: dead_code
     final query = songGuess(from);
     final t = DTask(
       id: DateTime.now().microsecondsSinceEpoch.toString(),
@@ -2690,7 +2704,11 @@ class _HomePageState extends State<HomePage> {
         if (!ok) AwesomeNotifications().requestPermissionToSendNotifications();
       });
     }
-    await m.add(url);
+    final ok = await m.add(url);
+    if (!ok) {
+      _toast(s.t('فقط لینک گیت‌هاب قبول می‌شه؛ اینستاگرام و بقیه پلتفرم‌ها پشتیبانی نمی‌شن', 'Only GitHub links are accepted'));
+      return;
+    }
     _controller.clear();
     FocusScope.of(context).unfocus();
     setState(() => _tab = 1);
